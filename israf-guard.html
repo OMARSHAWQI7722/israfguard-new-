@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Israf Guard — Turn Food Waste Into Opportunity</title>
+<meta name="description" content="Israf Guard is an AI-powered food-waste management platform that helps university vendors predict demand, cut waste, protect profit, and connect surplus food with students through real-time discounted offers.">
+<meta name="theme-color" content="#0A1911">
+<meta property="og:title" content="Israf Guard — Turn Food Waste Into Opportunity">
+<meta property="og:description" content="Predict demand, learn from every service, redeem surplus food as discounted offers, and return the savings to your bottom line.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23103324'/%3E%3Cpath d='M35 20c-4 6 4 10 0 16' stroke='%23D6931F' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M50 16c-4 6 4 10 0 16' stroke='%23D6931F' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M65 20c-4 6 4 10 0 16' stroke='%23D6931F' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M20 56c0-16 13-29 30-29s30 13 30 29' fill='%23F7F1E1'/%3E%3Crect x='14' y='56' width='72' height='10' rx='5' fill='%23D6931F'/%3E%3Cpath d='M16 72h68c0 15-15 27-34 27S16 87 16 72z' fill='none' stroke='%23D6931F' stroke-width='3.5' stroke-linejoin='round'/%3E%3Crect x='42' y='96' width='16' height='5' rx='2.5' fill='%23D6931F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ground:#0A1911;
+  --surface:#0F241A;
+  --surface-2:#132C20;
+  --surface-3:#1C3B29;
+  --ink-900:#F6F3E7;
+  --ink-700:#D8DECE;
+  --ink-600:#AEBBAB;
+  --ink-400:#7C8B78;
+  --border:rgba(246,243,231,0.14);
+  --border-soft:rgba(246,243,231,0.08);
+
+  --emerald:#2FB37E;
+  --emerald-strong:#4FE0A5;
+  --emerald-tint:#12301F;
+  --blue:#6FA8E4;
+  --blue-tint:#122840;
+  --clay:#E38B4C;
+  --clay-tint:#2E2011;
+  --amber:#E0A83A;
+  --amber-tint:#2E2308;
+  --good-text:#4FE0A5;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.35), 0 1px 1px rgba(0,0,0,0.25);
+  --shadow-md: 0 18px 40px -16px rgba(0,0,0,0.55);
+  --shadow-lg: 0 40px 90px -28px rgba(0,0,0,0.7);
+
+  --font-display:'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  --font-body:'Public Sans', 'Segoe UI', sans-serif;
+  --font-mono:'IBM Plex Mono', 'Consolas', monospace;
+
+  --radius-sm:10px;
+  --radius-md:16px;
+  --radius-lg:26px;
+  --wrap: 1220px;
+
+  color-scheme: dark;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink-900);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;}
+h1,h2,h3,h4{font-family:var(--font-display); margin:0; text-wrap:balance; font-weight:700; letter-spacing:-0.01em;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+button{font-family:inherit;}
+:focus-visible{outline:2px solid var(--emerald); outline-offset:3px;}
+.tabular{font-variant-numeric:tabular-nums;}
+
+.wrap{max-width:var(--wrap); margin:0 auto; padding:0 clamp(20px,4vw,48px);}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--emerald-strong); font-weight:600;
+}
+.eyebrow::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--emerald); box-shadow:0 0 0 3px var(--emerald-tint);}
+.section-head{max-width:760px; margin-bottom:clamp(36px,5vw,64px);}
+.section-head h2{font-size:clamp(30px,4.2vw,48px); line-height:1.08; margin-top:14px;}
+.section-head .lede{margin-top:16px; font-size:18px; color:var(--ink-600); max-width:640px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+
+section{padding:clamp(64px,9vw,120px) 0; position:relative;}
+.tone-2{background:var(--surface-2);}
+.tone-dark{background:var(--ink-900); color:var(--ground);}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:14px 26px; border-radius:999px; font-weight:600; font-size:15px;
+  border:1px solid transparent; cursor:pointer; transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+  text-decoration:none; white-space:nowrap;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--emerald-strong); color:#F7FBF8; box-shadow:0 14px 30px -12px rgba(14,110,73,0.55);}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 18px 36px -12px rgba(14,110,73,0.6);}
+.btn-ghost{background:transparent; border-color:var(--border); color:var(--ink-900);}
+.btn-ghost:hover{border-color:var(--emerald); color:var(--emerald-strong); transform:translateY(-2px);}
+.btn-invert{background:var(--ground); color:var(--ink-900);}
+.btn-invert:hover{transform:translateY(-2px);}
+.btn-outline-invert{background:transparent;border-color:rgba(10,25,17,0.35); color:inherit;}
+.btn-outline-invert:hover{border-color:rgba(10,25,17,0.8); transform:translateY(-2px);}
+.btn-sm{padding:9px 16px; font-size:13px;}
+
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); box-shadow:var(--shadow-sm);}
+.badge-pill{
+  display:inline-flex;align-items:center;gap:6px; padding:6px 12px; border-radius:999px;
+  font-family:var(--font-mono); font-size:12px; font-weight:500; border:1px solid var(--border);
+  background:var(--surface); color:var(--ink-600);
+}
+
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.16,.8,.3,1), transform .7s cubic-bezier(.16,.8,.3,1);}
+.reveal.is-visible{opacity:1; transform:translateY(0);}
+.reveal-stagger > *{transition-delay:calc(var(--i,0) * 80ms);}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  .reveal{opacity:1; transform:none;}
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px clamp(20px,4vw,48px);
+  transition:padding .35s ease, background .35s ease, box-shadow .35s ease, backdrop-filter .35s ease;
+}
+.nav.scrolled{
+  padding:12px clamp(20px,4vw,48px);
+  background:color-mix(in srgb, var(--ground) 78%, transparent);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 1px 0 var(--border), var(--shadow-sm);
+}
+.nav-logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:19px; letter-spacing:-0.01em; text-decoration:none;}
+.nav-logo .mark{width:30px;height:30px;flex:none;}
+.logo-tile{width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#0E2018 0%,var(--emerald-strong) 145%); box-shadow:0 6px 16px -8px rgba(14,110,73,0.55), inset 0 0 0 1px rgba(255,255,255,0.06);}
+.logo-tile svg{width:21px;height:21px;}
+.logo-tile.lg{width:52px;height:52px;border-radius:14px;}
+.logo-tile.lg svg{width:32px;height:32px;}
+.nav-links{display:flex; gap:2px; list-style:none; padding:0; margin:0; align-items:center;}
+.nav-links a{
+  font-size:14px; font-weight:500; padding:8px 13px; border-radius:999px; text-decoration:none; color:var(--ink-600);
+  transition:color .2s ease, background .2s ease;
+}
+.nav-links a:hover{color:var(--ink-900); background:var(--surface-2);}
+.nav-links a.active{color:var(--emerald-strong); background:var(--emerald-tint);}
+.nav-right{display:flex; align-items:center; gap:14px;}
+.nav-toggle{display:none; background:none; border:1px solid var(--border); border-radius:10px; width:40px; height:40px; align-items:center; justify-content:center; cursor:pointer;}
+.nav-mobile{display:none;}
+
+@media (max-width: 980px){
+  .nav-links{display:none;}
+  .nav-toggle{display:flex;}
+  .nav-right .btn-sm{display:none;}
+  .nav-mobile{
+    display:block; position:fixed; inset:0 0 auto 0; top:0; z-index:99;
+    background:var(--ground); padding:90px 24px 30px; transform:translateY(-100%); transition:transform .35s ease;
+    box-shadow:var(--shadow-lg); max-height:100vh; overflow:auto;
+  }
+  .nav-mobile.open{transform:translateY(0);}
+  .nav-mobile ul{display:flex; flex-direction:column; gap:4px;}
+  .nav-mobile a{display:block; padding:14px 6px; font-size:17px; font-weight:600; border-bottom:1px solid var(--border-soft); text-decoration:none; color:var(--ink-900);}
+  .nav-mobile .btn{margin-top:20px; width:100%;}
+}
+
+/* ============ HERO ============ */
+.hero{padding-top:clamp(120px,16vw,180px); padding-bottom:clamp(70px,8vw,110px); overflow:hidden; position:relative;}
+.hero-bg{position:absolute; inset:0; z-index:0;}
+#particles{position:absolute; inset:0; width:100%; height:100%;}
+.hero-grid{
+  position:relative; z-index:2; display:grid; grid-template-columns:1.05fr 0.95fr; gap:clamp(30px,5vw,60px); align-items:center;
+}
+.hero-copy h1{font-size:clamp(38px,5.6vw,68px); line-height:1.03; letter-spacing:-0.02em;}
+.hero-copy h1 em{font-style:normal; color:var(--emerald-strong); position:relative;}
+.hero-copy .lede{margin-top:22px; font-size:clamp(16px,1.6vw,19px); color:var(--ink-600); max-width:520px;}
+.hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+.hero-badge{margin-bottom:22px;}
+.hero-proof{display:flex; gap:26px; margin-top:46px; flex-wrap:wrap;}
+.hero-proof div{border-left:2px solid var(--border); padding-left:14px;}
+.hero-proof .n{font-family:var(--font-mono); font-size:22px; font-weight:600; color:var(--ink-900);}
+.hero-proof .l{font-size:12.5px; color:var(--ink-400); margin-top:2px;}
+
+.hero-panel{
+  position:relative; background:linear-gradient(165deg, var(--surface), var(--surface-2));
+  border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+  padding:22px; backdrop-filter:blur(6px);
+}
+.hero-panel-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+.hero-panel-head .dot-row{display:flex; gap:6px;}
+.hero-panel-head .dot-row span{width:8px;height:8px;border-radius:50%; background:var(--border);}
+.hero-panel-title{font-family:var(--font-mono); font-size:12px; color:var(--ink-400); letter-spacing:.06em;}
+.hero-stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;}
+.hero-stat{background:var(--surface); border:1px solid var(--border-soft); border-radius:12px; padding:12px 13px;}
+.hero-stat .l{font-size:11px; color:var(--ink-400); text-transform:uppercase; letter-spacing:.06em;}
+.hero-stat .v{font-family:var(--font-mono); font-size:19px; font-weight:600; margin-top:4px;}
+.hero-stat .v.up{color:var(--good-text);}
+.hero-chart-box{background:var(--surface); border:1px solid var(--border-soft); border-radius:14px; padding:14px 16px 6px;}
+.hero-chart-box .chart-label{display:flex; justify-content:space-between; font-size:12px; color:var(--ink-400); margin-bottom:6px;}
+.hero-forecast{display:flex; align-items:center; justify-content:space-between; margin-top:14px; background:var(--emerald-tint); border-radius:12px; padding:12px 16px;}
+.hero-forecast .l{font-size:12px; color:var(--good-text); font-weight:600;}
+.hero-forecast .v{font-family:var(--font-mono); font-weight:700; font-size:17px; color:var(--good-text);}
+
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-panel{order:-1;}
+}
+
+/* ============ PROBLEM ============ */
+.problem-flow{display:flex; align-items:stretch; gap:0; margin-top:40px; flex-wrap:wrap;}
+.problem-flow .pf-node{
+  flex:1 1 150px; text-align:center; padding:22px 14px; position:relative;
+}
+.problem-flow .pf-node .pf-num{font-family:var(--font-mono); font-size:12px; color:var(--clay); font-weight:600;}
+.problem-flow .pf-node .pf-label{font-family:var(--font-display); font-weight:700; font-size:16px; margin-top:8px;}
+.problem-flow .pf-arrow{flex:0 0 40px; display:flex; align-items:center; justify-content:center; color:var(--ink-400);}
+.problem-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin-top:56px;}
+.p-card{padding:24px; border-radius:var(--radius-md);}
+.p-card .icon-wrap{width:42px;height:42px;border-radius:12px; background:var(--clay-tint); color:var(--clay); display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+.p-card h3{font-size:16.5px;}
+.p-card p{margin-top:8px; font-size:14.5px; color:var(--ink-600);}
+.problem-close{margin-top:56px; text-align:center;}
+.problem-close p{font-family:var(--font-display); font-size:clamp(22px,3vw,30px); font-weight:700;}
+
+/* ============ CYCLE / SOLUTION ============ */
+.cycle-wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:clamp(30px,5vw,60px); align-items:center; margin-top:20px;}
+.cycle-visual{position:relative; aspect-ratio:1/1; max-width:480px; margin:0 auto; width:100%;}
+.cycle-stage{
+  position:absolute; width:120px; padding:14px; border-radius:16px; background:var(--surface); border:1px solid var(--border);
+  cursor:pointer; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; box-shadow:var(--shadow-sm);
+  text-align:center;
+}
+.cycle-stage .cs-num{font-family:var(--font-mono); font-size:11px; color:var(--ink-400);}
+.cycle-stage .cs-name{font-family:var(--font-display); font-weight:700; font-size:15px; margin-top:2px;}
+.cycle-stage.active{border-color:var(--emerald); box-shadow:0 16px 34px -14px rgba(31,157,107,0.45); transform:translateY(-4px) scale(1.04);}
+.cycle-stage.active .cs-num{color:var(--emerald-strong);}
+.cycle-center{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:44%; height:44%;
+  border-radius:50%; background:var(--emerald-tint); display:flex; align-items:center; justify-content:center; text-align:center;
+  border:1px dashed var(--emerald);
+}
+.cycle-center .icon{width:26px;height:26px; color:var(--emerald-strong); margin:0 auto 6px;}
+.cycle-center span{font-family:var(--font-mono); font-size:11px; color:var(--good-text); display:block; letter-spacing:.04em;}
+.cycle-detail{padding:30px; border-radius:var(--radius-md);}
+.cycle-detail .cd-num{font-family:var(--font-mono); color:var(--emerald-strong); font-size:13px; font-weight:600;}
+.cycle-detail h3{font-size:26px; margin-top:8px;}
+.cycle-detail p{margin-top:14px; color:var(--ink-600); font-size:15.5px;}
+.cycle-detail .cd-example{margin-top:18px; background:var(--surface-2); border-radius:12px; padding:14px 16px; font-family:var(--font-mono); font-size:13.5px;}
+.cycle-detail .cd-example .strike{color:var(--ink-400); text-decoration:line-through;}
+.cycle-detail .cd-example .good{color:var(--good-text); font-weight:600;}
+.cycle-dots{display:flex; gap:8px; margin-top:24px;}
+.cycle-dots button{width:26px;height:4px; border-radius:99px; border:none; background:var(--border); cursor:pointer; transition:background .2s;}
+.cycle-dots button.active{background:var(--emerald);}
+
+@media (max-width: 900px){
+  .cycle-wrap{grid-template-columns:1fr;}
+  .cycle-visual{max-width:360px;}
+  .cycle-stage{width:96px; padding:10px;}
+}
+
+/* ============ HOW IT WORKS ============ */
+.steps{position:relative; margin-top:20px;}
+.steps::before{content:""; position:absolute; left:23px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--border), var(--border) 90%, transparent); }
+.step-row{display:flex; gap:24px; padding:22px 0;}
+.step-num{
+  flex:none; width:48px; height:48px; border-radius:50%; background:var(--surface); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:600; color:var(--emerald-strong);
+  position:relative; z-index:1; transition:background .3s ease, color .3s ease, border-color .3s ease;
+}
+.step-row.is-visible .step-num{background:var(--emerald); color:#fff; border-color:var(--emerald);}
+.step-body h3{font-size:18px;}
+.step-body p{margin-top:6px; color:var(--ink-600); font-size:15px; max-width:560px;}
+
+/* ============ DASHBOARD ============ */
+.dash-shell{
+  border-radius:var(--radius-lg); border:1px solid var(--border); background:var(--surface); box-shadow:var(--shadow-lg);
+  overflow:hidden; margin-top:20px;
+}
+.dash-topbar{display:flex; align-items:center; justify-content:space-between; padding:18px 26px; border-bottom:1px solid var(--border); background:var(--surface-2);}
+.dash-topbar .dt-title{font-family:var(--font-display); font-weight:700; font-size:16px;}
+.dash-body{padding:clamp(18px,3vw,30px);}
+.dash-overview{display:grid; grid-template-columns:repeat(6,1fr); gap:14px;}
+.ov-tile{background:var(--surface-2); border-radius:14px; padding:16px; border:1px solid var(--border-soft);}
+.ov-tile .l{font-size:12px; color:var(--ink-400);}
+.ov-tile .v{font-family:var(--font-mono); font-size:22px; font-weight:600; margin-top:6px;}
+.ov-tile .v.emerald{color:var(--emerald-strong);}
+.ov-tile .v.clay{color:var(--clay);}
+.dash-charts{display:grid; grid-template-columns:1.4fr 1fr; gap:16px; margin-top:16px;}
+.chart-card{background:var(--surface-2); border:1px solid var(--border-soft); border-radius:14px; padding:18px;}
+.chart-card .cc-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
+.chart-card .cc-head h4{font-size:14px; font-weight:600; font-family:var(--font-body);}
+.chart-card .cc-legend{display:flex; gap:12px; font-size:11.5px; color:var(--ink-400);}
+.chart-card .cc-legend span{display:inline-flex; align-items:center; gap:5px;}
+.chart-card .cc-legend i{width:9px;height:9px;border-radius:2px;}
+.forecast-card{margin-top:16px; background:linear-gradient(120deg, var(--emerald-tint), var(--surface-2)); border:1px solid var(--border-soft); border-radius:14px; padding:20px 22px; display:flex; flex-wrap:wrap; gap:26px; align-items:center; justify-content:space-between;}
+.forecast-card .fc-item .l{font-size:12px; color:var(--ink-500,var(--ink-400));}
+.forecast-card .fc-item .v{font-family:var(--font-mono); font-size:24px; font-weight:700; margin-top:4px;}
+.forecast-card .fc-item .v.good{color:var(--good-text);}
+.tooltip-svg{pointer-events:none;}
+.chart-tip{
+  position:absolute; background:var(--ink-900); color:var(--ground); font-family:var(--font-mono); font-size:11.5px;
+  padding:6px 9px; border-radius:8px; pointer-events:none; opacity:0; transform:translate(-50%,-120%); transition:opacity .12s ease; white-space:nowrap; z-index:5;
+}
+.chart-wrap{position:relative;}
+
+@media (max-width: 980px){
+  .dash-overview{grid-template-columns:repeat(3,1fr);}
+  .dash-charts{grid-template-columns:1fr;}
+}
+@media (max-width: 560px){
+  .dash-overview{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ============ BEST SELLER ============ */
+.bs-wrap{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; margin-top:10px;}
+.bs-callout{padding:26px; border-radius:var(--radius-md); background:var(--surface-2); border:1px solid var(--border-soft);}
+.bs-callout p.big{font-family:var(--font-display); font-weight:700; font-size:22px; line-height:1.25;}
+.bs-callout ul{margin-top:18px; display:flex; flex-direction:column; gap:10px;}
+.bs-callout li{display:flex; gap:10px; font-size:14.5px; color:var(--ink-600); align-items:flex-start;}
+.bs-callout li .icon{color:var(--emerald); flex:none; margin-top:1px;}
+@media (max-width: 900px){.bs-wrap{grid-template-columns:1fr;}}
+
+/* ============ PRICING ============ */
+.pricing-wrap{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; margin-top:10px;}
+.pricing-factors{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.pf-item{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; display:flex; gap:10px; align-items:flex-start;}
+.pf-item .icon{color:var(--blue); flex:none; margin-top:2px;}
+.pf-item span{font-size:13.5px; color:var(--ink-600);}
+.price-widget{padding:26px; border-radius:var(--radius-lg);}
+.price-row{display:flex; justify-content:space-between; align-items:center;}
+.price-row .lab{font-size:13px; color:var(--ink-400);}
+.price-old{font-family:var(--font-mono); font-size:20px; color:var(--ink-400); text-decoration:line-through;}
+.price-new{font-family:var(--font-mono); font-size:38px; font-weight:700; color:var(--amber); line-height:1;}
+.price-slider-row{margin-top:22px;}
+input[type=range]{
+  -webkit-appearance:none; width:100%; height:4px; border-radius:99px; background:var(--border); outline:none;
+}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:18px;height:18px;border-radius:50%; background:var(--amber); border:3px solid var(--surface); box-shadow:0 2px 6px rgba(0,0,0,0.25); cursor:pointer;}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%; background:var(--amber); border:3px solid var(--surface); cursor:pointer;}
+.price-slider-labels{display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px; color:var(--ink-400); margin-top:6px;}
+.price-outcome{margin-top:18px; background:var(--amber-tint); border-radius:12px; padding:14px 16px; font-size:13.5px; color:var(--ink-700);}
+.price-outcome b{color:var(--amber); font-weight:700;}
+.price-badges{display:flex; gap:8px; margin-top:16px;}
+@media (max-width: 900px){.pricing-wrap{grid-template-columns:1fr;} .pricing-factors{order:2;}}
+
+/* ============ STUDENT / PHONE ============ */
+.student-wrap{display:grid; grid-template-columns:1fr 0.9fr; gap:clamp(30px,5vw,60px); align-items:center;}
+.student-list{display:grid; gap:14px; margin-top:26px;}
+.student-list li{display:flex; gap:12px; align-items:flex-start; font-size:15px; color:var(--ink-700);}
+.student-list .icon{color:var(--emerald); flex:none; margin-top:2px;}
+.phone{
+  position:relative; width:290px; margin:0 auto; border-radius:38px; padding:12px; background:var(--ink-900);
+  box-shadow:var(--shadow-lg);
+}
+.phone-screen{background:var(--ground); border-radius:28px; overflow:hidden; min-height:560px; display:flex; flex-direction:column;}
+.phone-status{display:flex; justify-content:space-between; padding:12px 20px 4px; font-family:var(--font-mono); font-size:11px; color:var(--ink-400);}
+.phone-head{padding:10px 18px 14px;}
+.phone-head h4{font-family:var(--font-display); font-size:18px;}
+.phone-head p{font-size:12px; color:var(--ink-400); margin-top:2px;}
+.phone-map{margin:0 18px; height:120px; border-radius:16px; background:var(--surface-2); position:relative; overflow:hidden; border:1px solid var(--border-soft);}
+.offer-card{
+  margin:16px 16px 0; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:16px;
+  box-shadow:var(--shadow-md); position:relative; overflow:hidden;
+}
+.offer-flag{display:inline-flex; align-items:center; gap:6px; background:var(--amber); color:#241a05; font-weight:700; font-size:11px; padding:5px 10px; border-radius:99px;}
+.offer-flag .icon{width:13px;height:13px; stroke-width:2.2;}
+.offer-card h5{font-family:var(--font-display); font-size:17px; margin-top:12px;}
+.offer-price{display:flex; align-items:baseline; gap:8px; margin-top:6px;}
+.offer-price .old{font-family:var(--font-mono); color:var(--ink-400); text-decoration:line-through; font-size:14px;}
+.offer-price .now{font-family:var(--font-mono); color:var(--emerald-strong); font-size:22px; font-weight:700;}
+.offer-meta{display:flex; justify-content:space-between; margin-top:10px; font-size:11.5px; color:var(--ink-400);}
+.offer-card .btn{width:100%; margin-top:14px;}
+.phone-nav{margin-top:auto; display:flex; justify-content:space-around; padding:14px; border-top:1px solid var(--border-soft);}
+.phone-nav .icon{width:19px;height:19px; color:var(--ink-400);}
+.phone-nav .icon.active{color:var(--emerald-strong);}
+.toast{
+  position:absolute; left:50%; bottom:70px; transform:translate(-50%,20px); background:var(--ink-900); color:var(--ground);
+  font-size:12.5px; padding:10px 16px; border-radius:99px; opacity:0; transition:opacity .3s ease, transform .3s ease; pointer-events:none; white-space:nowrap;
+}
+.toast.show{opacity:1; transform:translate(-50%,0);}
+@media (max-width: 900px){.student-wrap{grid-template-columns:1fr;} .phone{order:-1;}}
+
+/* ============ GROWTH ============ */
+.growth-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:20px;}
+.g-card{padding:24px; border-radius:var(--radius-md);}
+.g-card .icon-wrap{width:42px;height:42px;border-radius:12px; background:var(--emerald-tint); color:var(--emerald-strong); display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+.g-card h3{font-size:16.5px;}
+.g-card p{margin-top:8px; font-size:14.5px; color:var(--ink-600);}
+
+/* ============ BADGES ============ */
+.badge-tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:20px;}
+.tier-card{padding:28px 24px; border-radius:var(--radius-md); text-align:center; position:relative;}
+.tier-shield{width:64px;height:64px; margin:0 auto 16px;}
+.tier-card h3{font-family:var(--font-display); font-size:19px;}
+.tier-card .tier-sub{font-size:12.5px; color:var(--ink-400); margin-top:4px; font-family:var(--font-mono);}
+.tier-card p{margin-top:14px; font-size:13.5px; color:var(--ink-600);}
+.tier-card.bronze .tier-shield{color:var(--clay);}
+.tier-card.silver .tier-shield{color:var(--ink-400);}
+.tier-card.gold .tier-shield{color:var(--amber);}
+.tier-card.gold{border-color:var(--amber); box-shadow:0 20px 40px -20px rgba(214,147,31,0.4);}
+@media (max-width: 760px){.badge-tiers{grid-template-columns:1fr;}}
+
+/* ============ REPORTS ============ */
+.report-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:24px;}
+.report-tile{padding:20px; border-radius:var(--radius-md);}
+.report-tile .l{font-size:12.5px; color:var(--ink-400);}
+.report-tile .v{font-family:var(--font-mono); font-size:26px; font-weight:700; margin-top:8px; color:var(--emerald-strong);}
+.report-tile svg{margin-top:12px; width:100%; height:32px;}
+@media (max-width: 900px){.report-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ============ COMPARE (BEFORE/AFTER) ============ */
+.compare{
+  position:relative; margin-top:30px; border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--border);
+  aspect-ratio:16/8; box-shadow:var(--shadow-md); user-select:none;
+}
+.compare-side{position:absolute; inset:0; padding:clamp(20px,4vw,48px); display:flex; flex-direction:column; justify-content:center;}
+.compare-before{background:linear-gradient(135deg, var(--clay-tint), var(--surface)); color:var(--ink-900);}
+.compare-after{background:linear-gradient(135deg, var(--emerald-tint), var(--surface)); color:var(--ink-900); clip-path:inset(0 0 0 50%);}
+.compare-side h3{font-family:var(--font-mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:16px;}
+.compare-before h3{color:var(--clay);}
+.compare-after h3{color:var(--emerald-strong);}
+.compare-side ul{display:flex; flex-direction:column; gap:9px; max-width:340px;}
+.compare-side li{font-size:14.5px; display:flex; gap:8px; align-items:center;}
+.compare-handle{
+  position:absolute; top:0; bottom:0; left:50%; width:0; display:flex; align-items:center; justify-content:center; cursor:ew-resize; z-index:3;
+}
+.compare-handle::before{content:""; position:absolute; top:0; bottom:0; left:0; width:2px; background:var(--surface); box-shadow:0 0 0 1px var(--border);}
+.compare-grip{width:40px;height:40px;border-radius:50%; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-md);}
+.compare-grip .icon{width:16px;height:16px; color:var(--ink-600);}
+
+/* ============ IMPACT ============ */
+.impact-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:24px;}
+.impact-tile{padding:22px 16px; text-align:center; border-radius:var(--radius-md);}
+.impact-tile .icon-wrap{width:38px;height:38px; border-radius:10px; background:var(--emerald-tint); color:var(--emerald-strong); display:flex; align-items:center; justify-content:center; margin:0 auto 12px;}
+.impact-tile .v{font-family:var(--font-mono); font-weight:700; font-size:24px;}
+.impact-tile .l{font-size:12px; color:var(--ink-400); margin-top:6px;}
+.impact-note{margin-top:20px; font-size:12.5px; color:var(--ink-400); text-align:center; font-family:var(--font-mono);}
+.impact-flow{display:flex; align-items:center; justify-content:center; gap:0; margin-top:56px; flex-wrap:wrap;}
+@media (max-width: 980px){.impact-grid{grid-template-columns:repeat(3,1fr);}}
+@media (max-width: 560px){.impact-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ============ ECOSYSTEM ============ */
+.eco-flow{display:flex; flex-direction:column; align-items:center; gap:0; margin-top:30px; max-width:420px; margin-inline:auto;}
+.eco-node{width:100%; padding:16px 22px; border-radius:14px; text-align:center; font-weight:600; font-family:var(--font-display); font-size:15.5px;}
+.eco-connector{height:34px; display:flex; align-items:center; justify-content:center; color:var(--ink-400);}
+
+/* ============ ADMIN ============ */
+.admin-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px;}
+.admin-stat{padding:18px; border-radius:var(--radius-md);}
+.admin-stat .l{font-size:12px; color:var(--ink-400);}
+.admin-stat .v{font-family:var(--font-mono); font-size:22px; font-weight:700; margin-top:6px;}
+.admin-panel{margin-top:22px; display:grid; grid-template-columns:1.1fr 1fr; gap:16px;}
+.leaderboard{padding:20px; border-radius:var(--radius-md);}
+.leaderboard h4{font-size:15px; margin-bottom:14px;}
+.lb-row{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border-soft);}
+.lb-row:last-child{border-bottom:none;}
+.lb-rank{font-family:var(--font-mono); font-size:12px; color:var(--ink-400); width:16px;}
+.lb-name{flex:1; font-size:14px; font-weight:500;}
+.lb-pct{font-family:var(--font-mono); font-size:13px; color:var(--good-text); font-weight:600;}
+.lb-tier{width:9px;height:9px;border-radius:50%;}
+.lb-tier.gold{background:var(--amber);}
+.lb-tier.silver{background:var(--ink-400);}
+.lb-tier.bronze{background:var(--clay);}
+@media (max-width: 980px){.admin-grid{grid-template-columns:repeat(2,1fr);} .admin-panel{grid-template-columns:1fr;}}
+
+/* ============ ROLES ============ */
+.roles-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px;}
+.role-card{padding:28px; border-radius:var(--radius-md);}
+.role-card .icon-wrap{width:46px;height:46px;border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:18px;}
+.role-card.vendor .icon-wrap{background:var(--emerald-tint); color:var(--emerald-strong);}
+.role-card.student .icon-wrap{background:var(--blue-tint); color:var(--blue);}
+.role-card.admin .icon-wrap{background:var(--amber-tint); color:var(--amber);}
+.role-card h3{font-size:18px;}
+.role-card ul{margin-top:14px; display:flex; flex-direction:column; gap:8px;}
+.role-card li{font-size:13.5px; color:var(--ink-600); display:flex; gap:8px;}
+.role-card li::before{content:"—"; color:var(--ink-400); flex:none;}
+@media (max-width: 900px){.roles-grid{grid-template-columns:1fr;}}
+
+/* ============ TECH ============ */
+.tech-pipeline{display:flex; flex-direction:column; gap:0; max-width:520px; margin:30px auto 0;}
+.tech-node{display:flex; align-items:center; gap:16px; padding:16px 20px; border-radius:14px; background:var(--surface); border:1px solid var(--border);}
+.tech-node .icon-wrap{width:40px;height:40px; border-radius:10px; background:var(--emerald-tint); color:var(--emerald-strong); display:flex; align-items:center; justify-content:center; flex:none;}
+.tech-node h4{font-size:15px;}
+.tech-node p{font-size:12.5px; color:var(--ink-400); margin-top:2px;}
+.tech-connector{align-self:center; height:26px; color:var(--ink-400);}
+.tech-note{margin-top:26px; text-align:center; font-size:13.5px; color:var(--ink-400); max-width:500px; margin-inline:auto;}
+
+/* ============ ROADMAP ============ */
+.roadmap-track{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:40px; position:relative;}
+.roadmap-track::before{content:""; position:absolute; top:19px; left:5%; right:5%; height:2px; background:var(--border);}
+.rm-node{position:relative; text-align:center;}
+.rm-dot{width:38px;height:38px; border-radius:50%; background:var(--surface); border:2px solid var(--border); margin:0 auto 16px; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:12px; font-weight:600; position:relative; z-index:1; transition:all .3s ease;}
+.rm-node.is-visible .rm-dot{border-color:var(--emerald); background:var(--emerald); color:#fff;}
+.rm-node h4{font-size:14.5px;}
+.rm-node p{font-size:12.5px; color:var(--ink-400); margin-top:6px;}
+@media (max-width: 900px){.roadmap-track{grid-template-columns:1fr; gap:26px;} .roadmap-track::before{display:none;}}
+
+/* ============ FINAL CTA ============ */
+.final-cta{text-align:center; position:relative; overflow:hidden;}
+.final-cta h2{font-size:clamp(32px,5.2vw,58px); color:var(--ground);}
+.final-cta .lede{margin:20px auto 0; max-width:560px; color:rgba(10,25,17,0.72); font-size:17px;}
+.final-cta-actions{display:flex; gap:14px; justify-content:center; margin-top:36px; flex-wrap:wrap;}
+
+/* ============ FOOTER ============ */
+footer{padding:44px 0; border-top:1px solid var(--border);}
+.foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+.foot-logo{display:flex; align-items:center; gap:9px; font-family:var(--font-display); font-weight:700;}
+.foot-logo .logo-tile{width:26px;height:26px;border-radius:8px;}
+.foot-logo .logo-tile svg{width:16px;height:16px;}
+footer small{color:var(--ink-400); font-size:12.5px;}
+
+@media (max-width: 640px){
+  .dash-overview{grid-template-columns:repeat(2,1fr);}
+  .impact-grid{grid-template-columns:repeat(2,1fr);}
+  .admin-grid{grid-template-columns:repeat(2,1fr);}
+  .roles-grid,.badge-tiers,.report-grid{grid-template-columns:1fr;}
+  .bs-wrap,.pricing-wrap,.student-wrap{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c8 0 16-6 16-16C11 4 4 12 4 20z"/><path d="M4 20c0-5 3-9 7-11"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 6-2.7 6-6.2 0-2.6-1.6-4-2.6-5.7-.5.9-1 1.4-1.7 1.4.4-2.8-.7-5.2-2.7-6.5.4 2-.2 3.5-1.6 5C7.5 12.2 6 14 6 16.5 6 19.8 8.2 22 12 22z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M11 20V4M18 20v-7"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5V18c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5.5"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0112 0c0 4 1.5 5.5 1.5 5.5H4.5S6 14 6 10z"/><path d="M10 19a2 2 0 004 0"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 8"/></symbol>
+<symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14c2.6.3 4.5 2.2 4.5 5"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5"/><path d="M4 9a2.5 2.5 0 005 0 2.5 2.5 0 005 0 2.5 2.5 0 005 0 2.5 2.5 0 005 0"/><path d="M5 9v10h14V9"/><path d="M9.5 19v-5h5v5"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/><path d="M10 21v-4h4v4"/></symbol>
+<symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 8l-2.5 4.3M7 8l3 1.7M7 8l3-1.7M17 16l2.5-4.3M17 16l-3-1.7M17 16l-3 1.7M11 3.5l2.2 3.8M11 3.5L8.8 7.3M13 20.5l-2.2-3.8"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 00-3 3 3 3 0 00-1 5.8A3.2 3.2 0 007 18a3 3 0 003 3M9 4a3 3 0 013 3v11M15 4a3 3 0 013 3 3 3 0 011 5.8A3.2 3.2 0 0117 18a3 3 0 01-3 3M15 4a3 3 0 00-3 3"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.3 15c0 1.1 1.2 2 2.7 2s2.7-.7 2.7-1.7c0-2.4-5.4-1.3-5.4-3.6 0-1 1.2-1.7 2.7-1.7s2.7.9 2.7 2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M6 7l-3.5 7a3.5 3.5 0 007 0zM18 7l-3.5 7a3.5 3.5 0 007 0zM4 7h16M12 3l-4 4h8z"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-6 2 2-6z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.7 6.2.6-4.7 4.2 1.4 6.1L12 16.7 6.5 19.6l1.4-6.1-4.7-4.2 6.2-.6z"/></symbol>
+<symbol id="i-logo" viewBox="0 0 100 100">
+  <path d="M35 20c-4 6 4 10 0 16" stroke="var(--amber)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M50 16c-4 6 4 10 0 16" stroke="var(--amber)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M65 20c-4 6 4 10 0 16" stroke="var(--amber)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M20 56c0-16 13-29 30-29s30 13 30 29" fill="#F7F1E1"/>
+  <rect x="14" y="56" width="72" height="10" rx="5" fill="var(--amber)"/>
+  <path d="M16 72h68c0 15-15 27-34 27S16 87 16 72z" fill="none" stroke="var(--amber)" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="42" y="96" width="16" height="5" rx="2.5" fill="var(--amber)"/>
+</symbol>
+</defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="mainNav">
+  <a href="#home" class="nav-logo">
+    <span class="logo-tile"><svg viewBox="0 0 100 100"><use href="#i-logo"/></svg></span>
+    Israf Guard
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#student">Student</a></li>
+    <li><a href="#sustainability">Sustainability</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#dashboard" class="btn btn-primary btn-sm">View Prototype</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#student">Student</a></li>
+    <li><a href="#sustainability">Sustainability</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <a href="#dashboard" class="btn btn-primary">View Prototype</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+  <div class="hero-bg"><canvas id="particles"></canvas></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="logo-tile lg" style="margin-bottom:20px"><svg viewBox="0 0 100 100"><use href="#i-logo"/></svg></span>
+      <span class="badge-pill hero-badge"><svg class="icon" style="width:13px;height:13px"><use href="#i-brain"/></svg> AI-Powered Food Waste Management</span>
+      <h1>Turn Food Waste Into <em>Opportunity.</em></h1>
+      <p class="lede">Israf Guard is an intelligent food-waste management platform that helps food vendors predict demand, reduce waste, increase profits, and connect surplus food with students.</p>
+      <div class="hero-actions">
+        <a href="#solution" class="btn btn-primary">Explore the Solution</a>
+        <a href="#dashboard" class="btn btn-ghost">View Prototype</a>
+      </div>
+      <div class="hero-proof">
+        <div><div class="n tabular" data-countup="18.4" data-suffix="%">0%</div><div class="l">Waste reduced / month</div></div>
+        <div><div class="n tabular" data-countup="1240" data-prefix="RM ">RM 0</div><div class="l">Saved / month</div></div>
+        <div><div class="n tabular" data-countup="91" data-suffix="%">0%</div><div class="l">Forecast confidence</div></div>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="hero-panel-head">
+        <span class="hero-panel-title">VENDOR INTELLIGENCE · LIVE</span>
+        <div class="dot-row"><span></span><span></span><span></span></div>
+      </div>
+      <div class="hero-stat-grid">
+        <div class="hero-stat"><div class="l">Predicted</div><div class="v tabular">82</div></div>
+        <div class="hero-stat"><div class="l">Sold</div><div class="v tabular up">76</div></div>
+        <div class="hero-stat"><div class="l">Waste</div><div class="v tabular" style="color:var(--clay)">4</div></div>
+      </div>
+      <div class="hero-chart-box">
+        <div class="chart-label"><span>Meals sold — 7 days</span><span class="tabular" style="color:var(--good-text)">▲ 12%</span></div>
+        <svg viewBox="0 0 300 90" width="100%" height="90" preserveAspectRatio="none">
+          <defs><linearGradient id="heroFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--emerald)" stop-opacity="0.35"/><stop offset="100%" stop-color="var(--emerald)" stop-opacity="0"/></linearGradient></defs>
+          <polygon points="0,60 40,48 80,55 120,30 160,38 200,20 240,28 280,10 280,90 0,90" fill="url(#heroFade)"/>
+          <polyline points="0,60 40,48 80,55 120,30 160,38 200,20 240,28 280,10" fill="none" stroke="var(--emerald)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="280" cy="10" r="4" fill="var(--emerald)"/>
+        </svg>
+      </div>
+      <div class="hero-forecast">
+        <div><div class="l">Tomorrow's forecast</div><div class="v">87 meals recommended: 92</div></div>
+        <svg class="icon" style="color:var(--good-text); width:22px; height:22px"><use href="#i-trend"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section id="problem" class="tone-2">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Problem</span>
+      <h2>Food Waste Is More Than Leftovers.</h2>
+      <p class="lede">Most food vendors still rely on manual calculations and intuition to decide how much food to prepare — and small daily guesses compound into real financial loss.</p>
+    </div>
+
+    <div class="problem-cards reveal reveal-stagger" id="problemCards">
+      <div class="card p-card" style="--i:0"><div class="icon-wrap"><svg class="icon"><use href="#i-scale"/></svg></div><h3>Overproduction</h3><p>Cooking too much food creates unnecessary waste and sunk ingredient cost.</p></div>
+      <div class="card p-card" style="--i:1"><div class="icon-wrap"><svg class="icon"><use href="#i-clock"/></svg></div><h3>Underproduction</h3><p>Cooking too little causes missed sales and unhappy, turned-away customers.</p></div>
+      <div class="card p-card" style="--i:2"><div class="icon-wrap"><svg class="icon"><use href="#i-grip"/></svg></div><h3>Manual Calculation</h3><p>Spreadsheets and guesswork make it hard to see the real cost of a bad estimate.</p></div>
+      <div class="card p-card" style="--i:3"><div class="icon-wrap"><svg class="icon"><use href="#i-coin"/></svg></div><h3>Hidden Profit Loss</h3><p>Food waste quietly erodes margin long before it shows up in the books.</p></div>
+      <div class="card p-card" style="--i:4"><div class="icon-wrap"><svg class="icon"><use href="#i-users"/></svg></div><h3>Missed Customers</h3><p>Surplus food is thrown away instead of reaching students at a discount.</p></div>
+    </div>
+
+    <div class="problem-flow reveal" id="problemFlow">
+      <div class="pf-node"><div class="pf-num">01</div><div class="pf-label">Guess</div></div>
+      <div class="pf-arrow"><svg class="icon" style="width:22px;height:22px"><use href="#i-arrow-r"/></svg></div>
+      <div class="pf-node"><div class="pf-num">02</div><div class="pf-label">Overproduce</div></div>
+      <div class="pf-arrow"><svg class="icon" style="width:22px;height:22px"><use href="#i-arrow-r"/></svg></div>
+      <div class="pf-node"><div class="pf-num">03</div><div class="pf-label">Waste</div></div>
+      <div class="pf-arrow"><svg class="icon" style="width:22px;height:22px"><use href="#i-arrow-r"/></svg></div>
+      <div class="pf-node" style="color:var(--clay)"><div class="pf-num" style="color:var(--clay)">04</div><div class="pf-label">Financial Loss</div></div>
+    </div>
+
+    <div class="problem-close reveal">
+      <p>Israf Guard changes this cycle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTION / CYCLE ============ -->
+<section id="solution">
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">The Israf Guard Solution</span>
+      <h2>One Smart Cycle. Four Powerful Actions.</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto;">Every day feeds the next. The system predicts, learns from what actually happened, redeems surplus before it's wasted, and returns whatever's left to a good cause.</p>
+    </div>
+
+    <div class="cycle-wrap">
+      <div class="cycle-visual" id="cycleVisual">
+        <div class="cycle-center"><svg class="icon"><use href="#i-recycle"/></svg><span>DAILY LOOP</span></div>
+        <div class="cycle-stage active" data-stage="0" style="top:0; left:50%; transform:translate(-50%,0);"><div class="cs-num">01</div><div class="cs-name">Predict</div></div>
+        <div class="cycle-stage" data-stage="1" style="top:50%; right:-8%; transform:translate(0,-50%);"><div class="cs-num">02</div><div class="cs-name">Learn</div></div>
+        <div class="cycle-stage" data-stage="2" style="bottom:0; left:50%; transform:translate(-50%,0);"><div class="cs-num">03</div><div class="cs-name">Redeem</div></div>
+        <div class="cycle-stage" data-stage="3" style="top:50%; left:-8%; transform:translate(0,-50%);"><div class="cs-num">04</div><div class="cs-name">Return</div></div>
+        <svg viewBox="0 0 480 480" style="position:absolute; inset:0; z-index:0;" aria-hidden="true">
+          <circle cx="240" cy="240" r="185" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="2 8"/>
+        </svg>
+      </div>
+
+      <div class="card cycle-detail" id="cycleDetail">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="tone-2" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>From First Sale to Smarter Forecast.</h2>
+      <p class="lede">Eight steps connect the vendor's counter to the student's phone — and feed every day's results back into tomorrow's prediction.</p>
+    </div>
+    <div class="steps" id="stepsList">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><h3>Enter or import sales data</h3><p>Vendors log daily sales directly, or import from an existing POS system.</p></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><h3>Israf Guard analyzes history</h3><p>The platform reviews past sales, seasonality, and leftover patterns.</p></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><h3>Demand is predicted</h3><p>Day of week, exam weeks, university events, holidays and trends are factored in.</p></div></div>
+      <div class="step-row"><div class="step-num">4</div><div class="step-body"><h3>Vendor gets a recommended quantity</h3><p>A single clear number: how much to prepare today.</p></div></div>
+      <div class="step-row"><div class="step-num">5</div><div class="step-body"><h3>Daily leftovers are recorded</h3><p>Prepared, sold, remaining, and wasted — logged in seconds at close.</p></div></div>
+      <div class="step-row"><div class="step-num">6</div><div class="step-body"><h3>The system learns</h3><p>Every outcome retrains tomorrow's forecast, so accuracy keeps improving.</p></div></div>
+      <div class="step-row"><div class="step-num">7</div><div class="step-body"><h3>Surplus is discounted near closing</h3><p>Remaining sellable food becomes a time-limited offer for students.</p></div></div>
+      <div class="step-row"><div class="step-num">8</div><div class="step-body"><h3>The rest is redirected</h3><p>Unsold-but-safe food goes to donation; anything unfit goes to composting.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES (BEST SELLER + PRICING) ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Profit Intelligence</span>
+      <h2>The Most Popular Dish Isn't Always the Most Profitable.</h2>
+      <p class="lede">Israf Guard tracks revenue, cost, margin, demand and waste rate side by side — so vendors see which dishes actually make money.</p>
+    </div>
+
+    <div class="bs-wrap">
+      <div class="chart-card" style="background:var(--surface); border-color:var(--border);">
+        <div class="cc-head">
+          <h4>Sales vs. Profit by dish (RM)</h4>
+          <div class="cc-legend"><span><i style="background:var(--blue)"></i>Sales</span><span><i style="background:var(--emerald)"></i>Profit</span></div>
+        </div>
+        <div class="chart-wrap">
+          <svg viewBox="0 0 600 260" width="100%" id="bsChart">
+            <line x1="40" y1="220" x2="580" y2="220" stroke="var(--border)" stroke-width="1"/>
+            <g class="bs-bars"></g>
+            <g class="bs-labels" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-400)"></g>
+          </svg>
+          <div class="chart-tip" id="bsTip"></div>
+        </div>
+      </div>
+
+      <div class="bs-callout">
+        <p class="big">"Chicken Rice" sells more — but "Pasta" earns more per plate.</p>
+        <ul>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Chicken Rice</b> — RM 1,000 sales, RM 350 profit (35% margin)</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Pasta</b> — RM 800 sales, RM 450 profit (56% margin)</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Nasi Lemak</b> — RM 950 sales, RM 300 profit (32% margin)</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Noodles</b> — RM 700 sales, RM 260 profit (37% margin)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-2">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Smart Pricing</span>
+      <h2>Price Smarter. Sell Better.</h2>
+      <p class="lede">Israf Guard recommends closing-time pricing based on ingredient cost, demand, remaining stock, time of day, and waste risk.</p>
+    </div>
+
+    <div class="pricing-wrap">
+      <div class="pricing-factors">
+        <div class="pf-item"><svg class="icon"><use href="#i-coin"/></svg><span>Ingredient cost</span></div>
+        <div class="pf-item"><svg class="icon"><use href="#i-trend"/></svg><span>Demand level</span></div>
+        <div class="pf-item"><svg class="icon"><use href="#i-store"/></svg><span>Remaining stock</span></div>
+        <div class="pf-item"><svg class="icon"><use href="#i-clock"/></svg><span>Time of day</span></div>
+        <div class="pf-item"><svg class="icon"><use href="#i-chart"/></svg><span>Historical sales</span></div>
+        <div class="pf-item"><svg class="icon"><use href="#i-target"/></svg><span>Waste risk</span></div>
+      </div>
+
+      <div class="card price-widget">
+        <div class="price-row">
+          <div><div class="lab">Current price</div><div class="price-old">RM 8.00</div></div>
+          <div style="text-align:right"><div class="lab">Suggested closing price</div><div class="price-new tabular" id="priceNew">RM 6.50</div></div>
+        </div>
+        <div class="price-slider-row">
+          <input type="range" min="1" max="20" value="12" id="mealSlider">
+          <div class="price-slider-labels"><span>1 meal left</span><span id="mealCount" class="tabular">12 meals remaining</span><span>20 meals left</span></div>
+        </div>
+        <div class="price-badges">
+          <span class="badge-pill">Demand: <b style="color:var(--emerald-strong); margin-left:4px">High</b></span>
+          <span class="badge-pill">Waste risk: <b id="riskLabel" style="color:var(--amber); margin-left:4px">Medium</b></span>
+        </div>
+        <div class="price-outcome" id="priceOutcome">Dropping to <b>RM 6.50</b> gives a higher chance of selling all 12 remaining meals before close — instead of writing them off as waste.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dashboard">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Vendor Dashboard</span>
+      <h2>Vendor Intelligence Dashboard</h2>
+      <p class="lede">Everything a vendor needs at a glance: today's numbers, trend lines, and tomorrow's forecast.</p>
+    </div>
+
+    <div class="dash-shell reveal">
+      <div class="dash-topbar">
+        <span class="dt-title">Warung Nasi Ayu — Today's Overview</span>
+        <span class="badge-pill tabular" id="clockBadge"><svg class="icon" style="width:12px;height:12px"><use href="#i-clock"/></svg> Live</span>
+      </div>
+      <div class="dash-body">
+        <div class="dash-overview">
+          <div class="ov-tile"><div class="l">Meals Prepared</div><div class="v tabular">120</div></div>
+          <div class="ov-tile"><div class="l">Meals Sold</div><div class="v tabular emerald">104</div></div>
+          <div class="ov-tile"><div class="l">Remaining</div><div class="v tabular">16</div></div>
+          <div class="ov-tile"><div class="l">Waste</div><div class="v tabular clay">5</div></div>
+          <div class="ov-tile"><div class="l">Revenue</div><div class="v tabular">RM 624</div></div>
+          <div class="ov-tile"><div class="l">Est. Profit</div><div class="v tabular emerald">RM 286</div></div>
+        </div>
+
+        <div class="dash-charts">
+          <div class="chart-card">
+            <div class="cc-head"><h4>Sales trend — meals sold, last 7 days</h4><div class="cc-legend"><span><i style="background:var(--emerald)"></i>Sold</span></div></div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 600 220" width="100%" id="salesChart">
+                <g class="grid"></g>
+                <defs><linearGradient id="salesFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--emerald)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--emerald)" stop-opacity="0"/></linearGradient></defs>
+                <polygon points="40,159 130,131 220,106 310,151 400,61 490,118 580,94 580,200 40,200" fill="url(#salesFade)"/>
+                <polyline points="40,159 130,131 220,106 310,151 400,61 490,118 580,94" fill="none" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <g class="pts" fill="var(--emerald)">
+                  <circle cx="40" cy="159" r="3.5" data-v="88 meals · Mon"/><circle cx="130" cy="131" r="3.5" data-v="95 meals · Tue"/><circle cx="220" cy="106" r="3.5" data-v="101 meals · Wed"/><circle cx="310" cy="151" r="3.5" data-v="90 meals · Thu"/><circle cx="400" cy="61" r="3.5" data-v="112 meals · Fri"/><circle cx="490" cy="118" r="3.5" data-v="98 meals · Sat"/><circle cx="580" cy="94" r="5" data-v="104 meals · Sun"/>
+                </g>
+                <g font-family="IBM Plex Mono" font-size="11" fill="var(--ink-400)">
+                  <text x="40" y="216" text-anchor="middle">Mon</text><text x="130" y="216" text-anchor="middle">Tue</text><text x="220" y="216" text-anchor="middle">Wed</text><text x="310" y="216" text-anchor="middle">Thu</text><text x="400" y="216" text-anchor="middle">Fri</text><text x="490" y="216" text-anchor="middle">Sat</text><text x="580" y="216" text-anchor="middle">Sun</text>
+                </g>
+              </svg>
+              <div class="chart-tip" id="salesTip"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="cc-head"><h4>Best-performing dishes (profit, RM)</h4></div>
+            <svg viewBox="0 0 300 190" width="100%">
+              <g font-family="IBM Plex Mono" font-size="11" fill="var(--ink-600)">
+                <text x="0" y="18">Pasta</text><rect x="0" y="24" width="235" height="14" rx="4" fill="var(--emerald)"/><text x="240" y="35" fill="var(--ink-900)">450</text>
+                <text x="0" y="60" >Chicken Rice</text><rect x="0" y="66" width="183" height="14" rx="4" fill="var(--emerald)" opacity="0.85"/><text x="188" y="77" fill="var(--ink-900)">350</text>
+                <text x="0" y="102">Nasi Lemak</text><rect x="0" y="108" width="157" height="14" rx="4" fill="var(--emerald)" opacity="0.7"/><text x="162" y="119" fill="var(--ink-900)">300</text>
+                <text x="0" y="144">Noodles</text><rect x="0" y="150" width="136" height="14" rx="4" fill="var(--emerald)" opacity="0.55"/><text x="141" y="161" fill="var(--ink-900)">260</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="dash-charts" style="margin-top:16px;">
+          <div class="chart-card">
+            <div class="cc-head"><h4>Waste trend — meals wasted, last 7 days</h4><div class="cc-legend"><span><i style="background:var(--clay)"></i>Waste</span></div></div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 600 220" width="100%">
+                <line x1="40" y1="200" x2="580" y2="200" stroke="var(--border)" stroke-width="1"/>
+                <g fill="var(--clay)">
+                  <rect x="58" y="60" width="40" height="140" rx="6" data-v="14 wasted · Mon"/>
+                  <rect x="135" y="80" width="40" height="120" rx="6" data-v="12 wasted · Tue"/>
+                  <rect x="213" y="110" width="40" height="90" rx="6" data-v="9 wasted · Wed"/>
+                  <rect x="290" y="100" width="40" height="100" rx="6" data-v="10 wasted · Thu"/>
+                  <rect x="367" y="130" width="40" height="70" rx="6" data-v="7 wasted · Fri"/>
+                  <rect x="444" y="140" width="40" height="60" rx="6" data-v="6 wasted · Sat"/>
+                  <rect x="521" y="150" width="40" height="50" rx="6" opacity="0.85" data-v="5 wasted · Sun"/>
+                </g>
+                <g font-family="IBM Plex Mono" font-size="11" fill="var(--ink-400)">
+                  <text x="78" y="216" text-anchor="middle">Mon</text><text x="155" y="216" text-anchor="middle">Tue</text><text x="233" y="216" text-anchor="middle">Wed</text><text x="310" y="216" text-anchor="middle">Thu</text><text x="387" y="216" text-anchor="middle">Fri</text><text x="464" y="216" text-anchor="middle">Sat</text><text x="541" y="216" text-anchor="middle">Sun</text>
+                </g>
+              </svg>
+            </div>
+            <p style="font-size:12px; color:var(--good-text); margin-top:8px; font-family:'IBM Plex Mono'">↓ 64% waste reduction since week 1</p>
+          </div>
+
+          <div class="chart-card">
+            <div class="cc-head"><h4>Demand: predicted vs. actual</h4><div class="cc-legend"><span><i style="background:var(--blue)"></i>Predicted</span><span><i style="background:var(--emerald)"></i>Actual</span></div></div>
+            <svg viewBox="0 0 600 220" width="100%">
+              <line x1="40" y1="200" x2="580" y2="200" stroke="var(--border)" stroke-width="1"/>
+              <g>
+                <rect x="57" y="72" width="34" height="128" rx="5" fill="var(--blue)"/><rect x="97" y="79" width="34" height="121" rx="5" fill="var(--emerald)"/>
+                <rect x="165" y="61" width="34" height="139" rx="5" fill="var(--blue)"/><rect x="205" y="56" width="34" height="144" rx="5" fill="var(--emerald)"/>
+                <rect x="273" y="53" width="34" height="147" rx="5" fill="var(--blue)"/><rect x="313" y="48" width="34" height="152" rx="5" fill="var(--emerald)"/>
+                <rect x="381" y="66" width="34" height="134" rx="5" fill="var(--blue)"/><rect x="421" y="71" width="34" height="129" rx="5" fill="var(--emerald)"/>
+                <rect x="489" y="45" width="34" height="155" rx="5" fill="var(--blue)"/><rect x="529" y="35" width="34" height="165" rx="5" fill="var(--emerald)"/>
+              </g>
+              <g font-family="IBM Plex Mono" font-size="11" fill="var(--ink-400)">
+                <text x="92" y="216" text-anchor="middle">Mon</text><text x="200" y="216" text-anchor="middle">Tue</text><text x="308" y="216" text-anchor="middle">Wed</text><text x="416" y="216" text-anchor="middle">Thu</text><text x="524" y="216" text-anchor="middle">Fri</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="forecast-card">
+          <div class="fc-item"><div class="l">Tomorrow's Forecast — Expected Demand</div><div class="v">87 meals</div></div>
+          <div class="fc-item"><div class="l">Recommended Preparation</div><div class="v good">92 meals</div></div>
+          <div class="fc-item"><div class="l">Confidence</div><div class="v good">91%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDENT ============ -->
+<section class="tone-2" id="student">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Student Experience</span>
+      <h2>Good Food. Better Prices. Less Waste.</h2>
+      <p class="lede">Students get alerted the moment surplus food goes on discount nearby — good for the wallet, good for the vendor, good for the planet.</p>
+    </div>
+
+    <div class="student-wrap">
+      <div>
+        <ul class="student-list">
+          <li><svg class="icon"><use href="#i-bell"/></svg><span>Receive real-time discount alerts from nearby vendors</span></li>
+          <li><svg class="icon"><use href="#i-pin"/></svg><span>Discover participating campus vendors on a live map</span></li>
+          <li><svg class="icon"><use href="#i-store"/></svg><span>Find surplus food before it's gone</span></li>
+          <li><svg class="icon"><use href="#i-coin"/></svg><span>Save money on meals every week</span></li>
+          <li><svg class="icon"><use href="#i-leaf"/></svg><span>Support vendors committed to sustainable food practices</span></li>
+        </ul>
+        <div style="margin-top:30px; display:flex; gap:14px; flex-wrap:wrap;">
+          <div class="card" style="padding:16px 18px; flex:1; min-width:150px;"><div class="badge-pill" style="margin-bottom:8px;"><svg class="icon" style="width:12px;height:12px"><use href="#i-pin"/></svg> Nearby</div><div style="font-family:var(--font-mono); font-size:22px; font-weight:700;">12</div><div style="font-size:12.5px; color:var(--ink-400)">Active vendors on campus</div></div>
+          <div class="card" style="padding:16px 18px; flex:1; min-width:150px;"><div class="badge-pill" style="margin-bottom:8px;"><svg class="icon" style="width:12px;height:12px"><use href="#i-flame"/></svg> Right now</div><div style="font-family:var(--font-mono); font-size:22px; font-weight:700;">7</div><div style="font-size:12.5px; color:var(--ink-400)">Live discount offers</div></div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>9:41</span><span>●●●●</span></div>
+          <div class="phone-head">
+            <h4>Nearby Offers</h4>
+            <p>Central Campus · updated just now</p>
+          </div>
+          <div class="phone-map">
+            <svg viewBox="0 0 260 120" width="100%" height="100%">
+              <path d="M0 90 Q60 40 130 70 T260 50" stroke="var(--border)" stroke-width="10" fill="none"/>
+              <circle cx="130" cy="70" r="7" fill="var(--emerald)"/>
+              <circle cx="60" cy="55" r="5" fill="var(--blue)"/>
+              <circle cx="200" cy="40" r="5" fill="var(--blue)"/>
+              <circle cx="90" cy="95" r="5" fill="var(--blue)"/>
+            </svg>
+          </div>
+          <div class="offer-card" id="offerCard">
+            <span class="offer-flag"><svg class="icon"><use href="#i-flame"/></svg> LIMITED-TIME OFFER</span>
+            <h5 id="offerName">Chicken Rice</h5>
+            <div class="offer-price"><span class="old">RM 8.00</span><span class="now" id="offerPrice">RM 4.80</span></div>
+            <div class="offer-meta"><span id="offerLeft">5 meals remaining</span><span id="offerUntil">Until 8:00 PM</span></div>
+            <button class="btn btn-primary btn-sm" id="claimBtn">Claim Offer</button>
+          </div>
+          <div class="phone-nav">
+            <svg class="icon active"><use href="#i-flame"/></svg>
+            <svg class="icon"><use href="#i-pin"/></svg>
+            <svg class="icon"><use href="#i-star"/></svg>
+            <svg class="icon"><use href="#i-users"/></svg>
+          </div>
+          <div class="toast" id="claimToast">Offer claimed — show this at the counter</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VENDOR GROWTH ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Vendor Growth</span>
+      <h2>Built to Grow Vendors, Not Just Cut Waste.</h2>
+      <p class="lede">Less waste is the starting point. The real value compounds into new customers, better decisions, and a stronger brand.</p>
+    </div>
+    <div class="growth-grid">
+      <div class="card g-card"><div class="icon-wrap"><svg class="icon"><use href="#i-users"/></svg></div><h3>New Customers</h3><p>Discount alerts introduce vendors to students who may never have found them otherwise.</p></div>
+      <div class="card g-card"><div class="icon-wrap"><svg class="icon"><use href="#i-brain"/></svg></div><h3>Better Decisions</h3><p>Data replaces guesswork in every prep-quantity call.</p></div>
+      <div class="card g-card"><div class="icon-wrap"><svg class="icon"><use href="#i-coin"/></svg></div><h3>Higher Profit</h3><p>Lower waste means lower unnecessary ingredient cost, day after day.</p></div>
+      <div class="card g-card"><div class="icon-wrap"><svg class="icon"><use href="#i-leaf"/></svg></div><h3>Better Reputation</h3><p>Sustainability becomes part of the vendor's brand, not just an operational note.</p></div>
+      <div class="card g-card"><div class="icon-wrap"><svg class="icon"><use href="#i-star"/></svg></div><h3>Customer Loyalty</h3><p>Students who discover a vendor through a discount often become regulars.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST BADGES ============ -->
+<section class="tone-2">
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">Trust &amp; Reputation</span>
+      <h2>A Sustainability Badge, Earned.</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto;">Vendors that consistently reduce waste are recognized with an Israf Guard badge — visible to students browsing offers.</p>
+    </div>
+    <div class="badge-tiers">
+      <div class="card tier-card bronze"><svg class="tier-shield"><use href="#i-shield"/></svg><h3>Bronze</h3><div class="tier-sub">WASTE REDUCTION STARTED</div><p>Recognized for beginning to track and act on waste data.</p></div>
+      <div class="card tier-card silver"><svg class="tier-shield"><use href="#i-shield"/></svg><h3>Silver</h3><div class="tier-sub">LOW-WASTE VENDOR</div><p>Sustained waste reduction over multiple consecutive months.</p></div>
+      <div class="card tier-card gold"><svg class="tier-shield"><use href="#i-shield"/></svg><h3>Gold</h3><div class="tier-sub">SUSTAINABLE FOOD PARTNER</div><p>Top-tier performance across waste, redemption, and consistency.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANALYTICS / REPORTS ============ -->
+<section id="reports">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Analytics &amp; Reports</span>
+      <h2>Know Your Numbers. Improve Your Business.</h2>
+      <p class="lede">A monthly report vendors can act on — not just a wall of numbers.</p>
+    </div>
+    <div class="report-grid">
+      <div class="card report-tile"><div class="l">Waste Reduced</div><div class="v tabular" data-countup="18.4" data-suffix="%">0%</div><svg viewBox="0 0 100 32"><polyline points="0,26 20,22 40,18 60,15 80,9 100,5" fill="none" stroke="var(--emerald)" stroke-width="2"/></svg></div>
+      <div class="card report-tile"><div class="l">Money Saved</div><div class="v tabular" data-countup="1240" data-prefix="RM ">RM 0</div><svg viewBox="0 0 100 32"><polyline points="0,24 20,20 40,21 60,14 80,10 100,4" fill="none" stroke="var(--emerald)" stroke-width="2"/></svg></div>
+      <div class="card report-tile"><div class="l">Surplus Meals Sold</div><div class="v tabular" data-countup="183">0</div><svg viewBox="0 0 100 32"><polyline points="0,28 20,20 40,22 60,12 80,15 100,6" fill="none" stroke="var(--emerald)" stroke-width="2"/></svg></div>
+      <div class="card report-tile"><div class="l">Meals Donated</div><div class="v tabular" data-countup="42">0</div><svg viewBox="0 0 100 32"><polyline points="0,27 20,25 40,19 60,17 80,11 100,8" fill="none" stroke="var(--emerald)" stroke-width="2"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section class="tone-2">
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">The Difference</span>
+      <h2>Drag to Compare.</h2>
+    </div>
+    <div class="compare" id="compareSlider">
+      <div class="compare-side compare-before">
+        <h3>Without Israf Guard</h3>
+        <ul>
+          <li>Guessing how much to prepare</li>
+          <li>Manual, error-prone calculations</li>
+          <li>Overproduction and food waste</li>
+          <li>Hidden, unexplained costs</li>
+          <li>Missed customers and no insight</li>
+        </ul>
+      </div>
+      <div class="compare-side compare-after" id="compareAfter">
+        <h3>With Israf Guard</h3>
+        <ul>
+          <li>Data-driven demand predictions</li>
+          <li>Automated daily insights</li>
+          <li>Optimized preparation quantities</li>
+          <li>Transparent, trackable profit</li>
+          <li>Discount-driven new customers</li>
+        </ul>
+      </div>
+      <div class="compare-handle" id="compareHandle"><div class="compare-grip"><svg class="icon"><use href="#i-grip"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENVIRONMENTAL IMPACT ============ -->
+<section id="sustainability">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Environmental Impact</span>
+      <h2>Less Waste Is a Financial Win and an Environmental One.</h2>
+      <p class="lede">Estimated impact metrics for prototype and demo purposes — figures are illustrative, not scientific claims.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="card impact-tile"><div class="icon-wrap"><svg class="icon"><use href="#i-store"/></svg></div><div class="v tabular" data-countup="2140">0</div><div class="l">Meals Saved</div></div>
+      <div class="card impact-tile"><div class="icon-wrap"><svg class="icon"><use href="#i-scale"/></svg></div><div class="v tabular" data-countup="1.8" data-suffix=" t">0 t</div><div class="l">Food Waste Reduced</div></div>
+      <div class="card impact-tile"><div class="icon-wrap"><svg class="icon"><use href="#i-coin"/></svg></div><div class="v tabular" data-countup="42600" data-prefix="RM ">RM 0</div><div class="l">Money Saved</div></div>
+      <div class="card impact-tile"><div class="icon-wrap"><svg class="icon"><use href="#i-users"/></svg></div><div class="v tabular" data-countup="612">0</div><div class="l">Meals Redistributed</div></div>
+      <div class="card impact-tile"><div class="icon-wrap"><svg class="icon"><use href="#i-recycle"/></svg></div><div class="v tabular" data-countup="340" data-suffix=" kg">0 kg</div><div class="l">Compost Diverted</div></div>
+    </div>
+    <div class="impact-note">Estimated metrics · demo data</div>
+
+    <div class="eco-flow reveal">
+      <div class="eco-node" style="background:var(--surface-2)">Food</div>
+      <div class="eco-connector"><svg class="icon"><use href="#i-arrow-d"/></svg></div>
+      <div class="eco-node" style="background:var(--emerald-tint); color:var(--emerald-strong)">Vendor</div>
+      <div class="eco-connector"><svg class="icon"><use href="#i-arrow-d"/></svg></div>
+      <div class="eco-node" style="background:var(--blue-tint); color:var(--blue)">Student</div>
+      <div class="eco-connector"><svg class="icon"><use href="#i-arrow-d"/></svg></div>
+      <div class="eco-node" style="background:var(--surface-2)">Sustainability</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNIVERSITY ECOSYSTEM ============ -->
+<section class="tone-2">
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">University Ecosystem</span>
+      <h2>One Platform for the Whole Campus.</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto;">A centralized view of food waste and sustainability performance, across every participating vendor.</p>
+    </div>
+    <div class="eco-flow reveal">
+      <div class="eco-node card"><svg class="icon" style="display:inline;vertical-align:-4px;margin-right:8px;color:var(--blue)"><use href="#i-users"/></svg>Students</div>
+      <div class="eco-connector"><svg class="icon"><use href="#i-arrow-d"/></svg></div>
+      <div class="eco-node card"><svg class="icon" style="display:inline;vertical-align:-4px;margin-right:8px;color:var(--emerald-strong)"><use href="#i-store"/></svg>Campus Vendors</div>
+      <div class="eco-connector"><svg class="icon"><use href="#i-arrow-d"/></svg></div>
+      <div class="eco-node card" style="border-color:var(--emerald); box-shadow:0 10px 26px -12px rgba(31,157,107,0.4)"><svg class="icon" style="display:inline;vertical-align:-4px;margin-right:8px;color:var(--emerald-strong)"><use href="#i-shield"/></svg>Israf Guard Platform</div>
+      <div class="eco-connector"><svg class="icon"><use href="#i-arrow-d"/></svg></div>
+      <div class="eco-node card"><svg class="icon" style="display:inline;vertical-align:-4px;margin-right:8px;color:var(--amber)"><use href="#i-building"/></svg>University Management</div>
+      <div class="eco-connector"><svg class="icon"><use href="#i-arrow-d"/></svg></div>
+      <div class="eco-node card"><svg class="icon" style="display:inline;vertical-align:-4px;margin-right:8px;color:var(--clay)"><use href="#i-recycle"/></svg>Donation / Compost Partners</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Admin Dashboard</span>
+      <h2>Campus-Wide Visibility for University Management.</h2>
+      <p class="lede">One view across every participating vendor, updated daily.</p>
+    </div>
+    <div class="admin-grid">
+      <div class="card admin-stat"><div class="l">Participating Vendors</div><div class="v tabular">24</div></div>
+      <div class="card admin-stat"><div class="l">Total Meals Sold (MTD)</div><div class="v tabular">18,920</div></div>
+      <div class="card admin-stat"><div class="l">Campus Food Waste (MTD)</div><div class="v tabular">1,284 kg</div></div>
+      <div class="card admin-stat"><div class="l">Waste Reduction</div><div class="v tabular" style="color:var(--good-text)">↓ 17.8%</div></div>
+    </div>
+    <div class="admin-panel">
+      <div class="card chart-card" style="background:var(--surface)">
+        <div class="cc-head"><h4>Campus food waste — this month vs. last</h4></div>
+        <svg viewBox="0 0 300 170" width="100%">
+          <line x1="30" y1="140" x2="280" y2="140" stroke="var(--border)"/>
+          <rect x="70" y="20" width="60" height="120" rx="6" fill="var(--clay)" opacity="0.55"/>
+          <text x="100" y="152" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-400)">Prev</text>
+          <text x="100" y="14" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="var(--ink-700)">1,562 kg</text>
+          <rect x="180" y="42" width="60" height="98" rx="6" fill="var(--emerald)"/>
+          <text x="210" y="152" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-400)">This month</text>
+          <text x="210" y="36" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="var(--ink-700)">1,284 kg</text>
+        </svg>
+      </div>
+      <div class="card leaderboard">
+        <h4>Sustainability Leaderboard</h4>
+        <div class="lb-row"><span class="lb-rank">1</span><span class="lb-tier gold"></span><span class="lb-name">Warung Nasi Ayu</span><span class="lb-pct tabular">↓ 24%</span></div>
+        <div class="lb-row"><span class="lb-rank">2</span><span class="lb-tier gold"></span><span class="lb-name">Kopitiam Ren</span><span class="lb-pct tabular">↓ 21%</span></div>
+        <div class="lb-row"><span class="lb-rank">3</span><span class="lb-tier silver"></span><span class="lb-name">Pasta Corner</span><span class="lb-pct tabular">↓ 15%</span></div>
+        <div class="lb-row"><span class="lb-rank">4</span><span class="lb-tier silver"></span><span class="lb-name">Noodle Bar 88</span><span class="lb-pct tabular">↓ 11%</span></div>
+        <div class="lb-row"><span class="lb-rank">5</span><span class="lb-tier bronze"></span><span class="lb-name">Fresh Wok</span><span class="lb-pct tabular">↓ 6%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USER ROLES ============ -->
+<section class="tone-2">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">User Roles</span>
+      <h2>Three Users. One Ecosystem.</h2>
+    </div>
+    <div class="roles-grid">
+      <div class="card role-card vendor"><div class="icon-wrap"><svg class="icon"><use href="#i-store"/></svg></div><h3>Vendor</h3><ul><li>Manage food preparation</li><li>Track sales and pricing</li><li>Monitor waste in real time</li><li>Read weekly and monthly reports</li></ul></div>
+      <div class="card role-card student"><div class="icon-wrap"><svg class="icon"><use href="#i-users"/></svg></div><h3>Student</h3><ul><li>Receive discount offers</li><li>Discover nearby vendors</li><li>Save money on meals</li><li>Participate in sustainable consumption</li></ul></div>
+      <div class="card role-card admin"><div class="icon-wrap"><svg class="icon"><use href="#i-building"/></svg></div><h3>University / Admin</h3><ul><li>Monitor campus-wide waste</li><li>Compare vendor performance</li><li>Track sustainability metrics</li><li>Oversee donation and compost flow</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECHNOLOGY ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">Technology</span>
+      <h2>A Modern Data Pipeline, Built to Learn.</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto;">The prediction engine can evolve toward machine-learning-based forecasting as more vendor data accumulates.</p>
+    </div>
+    <div class="tech-pipeline">
+      <div class="tech-node"><div class="icon-wrap"><svg class="icon"><use href="#i-store"/></svg></div><div><h4>Data Collection</h4><p>Daily prepared / sold / waste entries from vendors</p></div></div>
+      <div class="tech-connector"><svg class="icon" style="width:16px;height:16px"><use href="#i-arrow-d"/></svg></div>
+      <div class="tech-node"><div class="icon-wrap"><svg class="icon"><use href="#i-db"/></svg></div><div><h4>Database</h4><p>Structured, historical vendor and sales records</p></div></div>
+      <div class="tech-connector"><svg class="icon" style="width:16px;height:16px"><use href="#i-arrow-d"/></svg></div>
+      <div class="tech-node"><div class="icon-wrap"><svg class="icon"><use href="#i-brain"/></svg></div><div><h4>Prediction Engine</h4><p>Forecasts tomorrow's demand from historical patterns</p></div></div>
+      <div class="tech-connector"><svg class="icon" style="width:16px;height:16px"><use href="#i-arrow-d"/></svg></div>
+      <div class="tech-node"><div class="icon-wrap"><svg class="icon"><use href="#i-chart"/></svg></div><div><h4>Analytics</h4><p>Turns raw records into vendor- and campus-level insight</p></div></div>
+      <div class="tech-connector"><svg class="icon" style="width:16px;height:16px"><use href="#i-arrow-d"/></svg></div>
+      <div class="tech-node"><div class="icon-wrap"><svg class="icon"><use href="#i-cpu"/></svg></div><div><h4>Vendor Dashboard</h4><p>Recommendations, pricing, and reports at a glance</p></div></div>
+      <div class="tech-connector"><svg class="icon" style="width:16px;height:16px"><use href="#i-arrow-d"/></svg></div>
+      <div class="tech-node"><div class="icon-wrap"><svg class="icon"><use href="#i-bell"/></svg></div><div><h4>Student Notifications</h4><p>Real-time surplus alerts delivered to nearby students</p></div></div>
+    </div>
+    <p class="tech-note">The prediction engine described here is a prototype forecasting model — a future version is intended to incorporate machine learning as more data becomes available.</p>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="tone-2" id="roadmap">
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">Future Vision</span>
+      <h2>From One Campus to a Smarter Food Ecosystem.</h2>
+    </div>
+    <div class="roadmap-track" id="roadmapTrack">
+      <div class="rm-node"><div class="rm-dot">1</div><h4>University Pilot</h4><p>Launch with a small group of campus vendors</p></div>
+      <div class="rm-node"><div class="rm-dot">2</div><h4>Multiple Campus Vendors</h4><p>Expand across cafeterias and food courts</p></div>
+      <div class="rm-node"><div class="rm-dot">3</div><h4>University-Wide Analytics</h4><p>Give administration a full sustainability view</p></div>
+      <div class="rm-node"><div class="rm-dot">4</div><h4>Multiple Universities</h4><p>Bring the platform to new campuses</p></div>
+      <div class="rm-node"><div class="rm-dot">5</div><h4>City-Wide Network</h4><p>Connect vendors, students and donors beyond campus</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="tone-dark final-cta">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--emerald-strong)">Get Started</span>
+    <h2>Waste Less. Earn More. Feed Smarter.</h2>
+    <p class="lede">Israf Guard connects data, food vendors, students, and sustainability into one intelligent ecosystem.</p>
+    <div class="final-cta-actions">
+      <a href="#dashboard" class="btn btn-invert">Explore the Prototype</a>
+      <a href="#features" class="btn btn-outline-invert">Become a Vendor</a>
+      <a href="#student" class="btn btn-outline-invert">Join the Movement</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-logo"><span class="logo-tile"><svg viewBox="0 0 100 100"><use href="#i-logo"/></svg></span> Israf Guard</div>
+    <small>Prototype build for university &amp; vendor pilot presentations · figures shown are illustrative demo data</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- NAV ---------- */
+  var nav = document.getElementById('mainNav');
+  var sections = document.querySelectorAll('section[id]');
+  var navAnchors = document.querySelectorAll('.nav-links a, .nav-mobile a');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, {passive:true});
+
+  var navToggle = document.getElementById('navToggle');
+  var navMobile = document.getElementById('navMobile');
+  navToggle.addEventListener('click', function(){
+    var open = navMobile.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navMobile.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navMobile.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); });
+  });
+
+  if('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          navAnchors.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+e.target.id); });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ navObs.observe(s); });
+  }
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  document.querySelectorAll('.card, .p-card, .g-card, .role-card, .tier-card, .report-tile, .impact-tile, .admin-stat, .chart-card, .dash-shell, .problem-cards, .problem-flow, .eco-flow, .compare').forEach(function(el){ el.classList.add('reveal'); });
+  document.querySelectorAll('.step-row').forEach(function(el){ el.classList.add('reveal'); });
+  document.querySelectorAll('.rm-node').forEach(function(el){ el.classList.add('reveal'); });
+
+  if('IntersectionObserver' in window){
+    var revealObs = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(function(el){ revealObs.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---------- COUNT UP ---------- */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-countup'));
+    var prefix = el.getAttribute('data-prefix') || '';
+    var suffix = el.getAttribute('data-suffix') || '';
+    var decimals = (String(target).split('.')[1] || '').length;
+    if(reduced){ el.textContent = prefix + target.toLocaleString(undefined,{minimumFractionDigits:decimals,maximumFractionDigits:decimals}) + suffix; return; }
+    var start = performance.now(), dur = 1400;
+    function tick(now){
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = target * eased;
+      el.textContent = prefix + val.toLocaleString(undefined,{minimumFractionDigits:decimals,maximumFractionDigits:decimals}) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if('IntersectionObserver' in window){
+    var countObs = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ animateCount(e.target); obs.unobserve(e.target); }
+      });
+    }, {threshold:0.5});
+    document.querySelectorAll('[data-countup]').forEach(function(el){ countObs.observe(el); });
+  }
+
+  /* ---------- CYCLE (PREDICT/LEARN/REDEEM/RETURN) ---------- */
+  var cycleData = [
+    {num:'01', title:'Predict', body:'The system forecasts how much food should be prepared based on historical sales data — factoring in day of week, exam weeks, university events, holidays, demand trends and past leftovers.', before:'Estimated demand: 120 meals', after:'Predicted demand: 82 meals'},
+    {num:'02', title:'Learn', body:'At the end of each day, vendors record food prepared, sold, remaining and wasted. The system learns from this data and continuously improves future predictions.', before:'Yesterday: 120 prepared, 16 leftover', after:'Model updated · accuracy 91%'},
+    {num:'03', title:'Redeem', body:'Near closing time, remaining sellable food automatically becomes a discounted offer, pushed to nearby students before it turns into waste.', before:'16 meals unsold at 7 PM', after:'40% OFF · 5 meals remaining'},
+    {num:'04', title:'Return', body:'Food that cannot be sold but is still safe is redirected to donation. Food no longer fit for consumption is sent to composting instead of ordinary waste.', before:'Thrown into general waste', after:'Donated or composted'}
+  ];
+  var cycleStages = document.querySelectorAll('.cycle-stage');
+  var cycleDetail = document.getElementById('cycleDetail');
+  var cycleTimer;
+  function renderCycle(i){
+    var d = cycleData[i];
+    cycleDetail.innerHTML =
+      '<div class="cd-num">STAGE '+d.num+' / 04</div>'+
+      '<h3>'+d.title+'</h3>'+
+      '<p>'+d.body+'</p>'+
+      '<div class="cd-example"><span class="strike">'+d.before+'</span><br><span class="good">'+d.after+'</span></div>';
+    cycleStages.forEach(function(s){ s.classList.toggle('active', s.getAttribute('data-stage') == i); });
+  }
+  cycleStages.forEach(function(s){
+    s.addEventListener('click', function(){ renderCycle(+s.getAttribute('data-stage')); resetCycleTimer(); });
+  });
+  function resetCycleTimer(){
+    clearInterval(cycleTimer);
+    if(reduced) return;
+    var i = 0;
+    cycleTimer = setInterval(function(){
+      i = (i+1) % 4;
+      renderCycle(i);
+    }, 4200);
+  }
+  renderCycle(0);
+  resetCycleTimer();
+
+  /* ---------- CHART TOOLTIPS ---------- */
+  function wireTip(svgId, tipId){
+    var svg = document.getElementById(svgId);
+    var tip = document.getElementById(tipId);
+    if(!svg || !tip) return;
+    var wrapEl = svg.closest('.chart-wrap');
+    svg.querySelectorAll('[data-v]').forEach(function(el){
+      el.style.cursor = 'pointer';
+      el.addEventListener('mouseenter', function(evt){ showTip(evt, el); });
+      el.addEventListener('mousemove', function(evt){ showTip(evt, el); });
+      el.addEventListener('mouseleave', function(){ tip.style.opacity = 0; });
+    });
+    function showTip(evt, el){
+      var r = wrapEl.getBoundingClientRect();
+      tip.textContent = el.getAttribute('data-v');
+      tip.style.left = (evt.clientX - r.left) + 'px';
+      tip.style.top = (evt.clientY - r.top) + 'px';
+      tip.style.opacity = 1;
+    }
+  }
+  wireTip('salesChart','salesTip');
+
+  var bsData = [
+    {name:'Chicken Rice', sales:1000, profit:350},
+    {name:'Pasta', sales:800, profit:450},
+    {name:'Nasi Lemak', sales:950, profit:300},
+    {name:'Noodles', sales:700, profit:260}
+  ];
+  (function buildBS(){
+    var bars = document.querySelector('.bs-bars');
+    var labels = document.querySelector('.bs-labels');
+    if(!bars) return;
+    var groupW = 135, barW = 36, gap = 8;
+    bsData.forEach(function(d, i){
+      var left = 40 + i*groupW + 27.5;
+      var hSales = d.sales/1050*180, hProfit = d.profit/1050*180;
+      var ySales = 220 - hSales, yProfit = 220 - hProfit;
+      bars.innerHTML +=
+        '<rect x="'+left+'" y="'+ySales+'" width="'+barW+'" height="'+hSales+'" rx="5" fill="var(--blue)" data-v="'+d.name+' · Sales RM '+d.sales+'"></rect>'+
+        '<rect x="'+(left+barW+gap)+'" y="'+yProfit+'" width="'+barW+'" height="'+hProfit+'" rx="5" fill="var(--emerald)" data-v="'+d.name+' · Profit RM '+d.profit+'"></rect>';
+      labels.innerHTML += '<text x="'+(left+barW+gap/2)+'" y="238" text-anchor="middle">'+d.name+'</text>';
+    });
+    wireTip('bsChart','bsTip');
+  })();
+
+  /* ---------- PRICING WIDGET ---------- */
+  var slider = document.getElementById('mealSlider');
+  var mealCount = document.getElementById('mealCount');
+  var priceNew = document.getElementById('priceNew');
+  var priceOutcome = document.getElementById('priceOutcome');
+  var riskLabel = document.getElementById('riskLabel');
+  function updatePricing(){
+    var n = +slider.value;
+    mealCount.textContent = n + ' meals remaining';
+    var discount = Math.min(0.55, 0.15 + (n/20)*0.4);
+    var price = (8 * (1 - discount)).toFixed(2);
+    priceNew.textContent = 'RM ' + price;
+    var risk = n <= 6 ? 'Low' : n <= 13 ? 'Medium' : 'High';
+    riskLabel.textContent = risk;
+    riskLabel.style.color = risk === 'Low' ? 'var(--good-text)' : risk === 'Medium' ? 'var(--amber)' : 'var(--clay)';
+    priceOutcome.innerHTML = 'Dropping to <b>RM '+price+'</b> gives a higher chance of selling all '+n+' remaining meals before close — instead of writing them off as waste.';
+  }
+  slider.addEventListener('input', updatePricing);
+  updatePricing();
+
+  /* ---------- STUDENT OFFER ROTATION ---------- */
+  var offers = [
+    {name:'Chicken Rice', old:'RM 8.00', now:'RM 4.80', left:'5 meals remaining', until:'Until 8:00 PM'},
+    {name:'Pasta Bolognese', old:'RM 9.00', now:'RM 5.50', left:'3 meals remaining', until:'Until 8:30 PM'},
+    {name:'Nasi Lemak', old:'RM 6.50', now:'RM 4.20', left:'7 meals remaining', until:'Until 9:00 PM'}
+  ];
+  var offerIdx = 0;
+  var elName = document.getElementById('offerName'), elPrice = document.getElementById('offerPrice'), elLeft = document.getElementById('offerLeft'), elUntil = document.getElementById('offerUntil'), offerCard = document.getElementById('offerCard');
+  function renderOffer(){
+    var o = offers[offerIdx];
+    offerCard.style.opacity = 0;
+    setTimeout(function(){
+      elName.textContent = o.name; elPrice.textContent = o.now; elLeft.textContent = o.left; elUntil.textContent = o.until;
+      offerCard.style.opacity = 1;
+    }, reduced ? 0 : 220);
+  }
+  offerCard.style.transition = 'opacity .25s ease';
+  if(!reduced){
+    setInterval(function(){ offerIdx = (offerIdx+1) % offers.length; renderOffer(); }, 5000);
+  }
+  var claimBtn = document.getElementById('claimBtn');
+  var toast = document.getElementById('claimToast');
+  claimBtn.addEventListener('click', function(){
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  });
+
+  /* ---------- BEFORE / AFTER SLIDER ---------- */
+  var compare = document.getElementById('compareSlider');
+  var handle = document.getElementById('compareHandle');
+  var after = document.getElementById('compareAfter');
+  var dragging = false;
+  function setSplit(pct){
+    pct = Math.max(6, Math.min(94, pct));
+    after.style.clipPath = 'inset(0 0 0 '+pct+'%)';
+    handle.style.left = pct + '%';
+  }
+  setSplit(50);
+  function pointerX(e){ return (e.touches ? e.touches[0].clientX : e.clientX); }
+  function onMove(e){
+    if(!dragging) return;
+    var r = compare.getBoundingClientRect();
+    var pct = ((pointerX(e) - r.left) / r.width) * 100;
+    setSplit(pct);
+  }
+  handle.addEventListener('pointerdown', function(e){ dragging = true; handle.setPointerCapture(e.pointerId); });
+  handle.addEventListener('pointermove', onMove);
+  handle.addEventListener('pointerup', function(){ dragging = false; });
+  compare.addEventListener('click', function(e){
+    if(e.target === handle || handle.contains(e.target)) return;
+    var r = compare.getBoundingClientRect();
+    setSplit(((e.clientX - r.left)/r.width)*100);
+  });
+
+  /* ---------- PARTICLE CANVAS ---------- */
+  var canvas = document.getElementById('particles');
+  if(canvas && !reduced){
+    var ctx = canvas.getContext('2d');
+    var w,h,nodes=[];
+    function resize(){
+      var hero = canvas.closest('.hero');
+      w = canvas.width = hero.offsetWidth;
+      h = canvas.height = hero.offsetHeight;
+    }
+    function initNodes(){
+      nodes = [];
+      var count = Math.min(34, Math.floor(w/45));
+      for(var i=0;i<count;i++){
+        nodes.push({x:Math.random()*w, y:Math.random()*h, vx:(Math.random()-0.5)*0.25, vy:(Math.random()-0.5)*0.25});
+      }
+    }
+    var accent = getComputedStyle(document.documentElement).getPropertyValue('--emerald').trim() || '#1F9D6B';
+    function hexToRgb(hex){
+      hex = hex.replace('#','');
+      if(hex.length===3){ hex = hex.split('').map(function(c){return c+c;}).join(''); }
+      var num = parseInt(hex,16);
+      return [(num>>16)&255,(num>>8)&255,num&255];
+    }
+    var rgb = hexToRgb(accent);
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      nodes.forEach(function(n){
+        n.x += n.vx; n.y += n.vy;
+        if(n.x<0||n.x>w) n.vx*=-1;
+        if(n.y<0||n.y>h) n.vy*=-1;
+      });
+      for(var i=0;i<nodes.length;i++){
+        for(var j=i+1;j<nodes.length;j++){
+          var dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y;
+          var dist=Math.sqrt(dx*dx+dy*dy);
+          if(dist<130){
+            ctx.strokeStyle = 'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+(0.14*(1-dist/130))+')';
+            ctx.lineWidth=1;
+            ctx.beginPath(); ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y); ctx.stroke();
+          }
+        }
+      }
+      nodes.forEach(function(n){
+        ctx.fillStyle = 'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',0.55)';
+        ctx.beginPath(); ctx.arc(n.x,n.y,1.6,0,Math.PI*2); ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    resize(); initNodes(); draw();
+    window.addEventListener('resize', function(){ resize(); initNodes(); }, {passive:true});
+  }
+
+  /* ---------- LIVE CLOCK BADGE ---------- */
+  var clockBadge = document.getElementById('clockBadge');
+  if(clockBadge){
+    function tickClock(){
+      var d = new Date();
+      var hh = d.getHours()%12 || 12, mm = String(d.getMinutes()).padStart(2,'0');
+      clockBadge.innerHTML = '<svg class="icon" style="width:12px;height:12px"><use href="#i-clock"/></svg> Live · '+hh+':'+mm;
+    }
+    tickClock();
+  }
+})();
+</script>
+</body>
+</html>
